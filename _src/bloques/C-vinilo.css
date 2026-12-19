@@ -1,0 +1,17 @@
+/* INSERTAR: al final del <style>. BORRAR todas las reglas viejas .vinyl-btn / .vinyl-spin / .vinyl-tonearm / .vinyl-icon-* / .vinyl-btn::after (index ~l.640-701). */
+.vn-btn{position:fixed;right:14px;bottom:14px;z-index:900;width:64px;height:64px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.vn-btn::before{content:"";position:absolute;inset:-6px}  /* área táctil >=44px */
+.vn-halo{position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 0 rgba(212,175,55,.0);transition:box-shadow .4s}
+.vn-btn.is-playing .vn-halo{animation:vnHalo 1.6s ease-in-out infinite}
+@keyframes vnHalo{0%,100%{box-shadow:0 0 6px 1px rgba(242,220,140,.35)}50%{box-shadow:0 0 18px 5px rgba(242,220,140,.6)}}
+.vn-disc{position:absolute;inset:0;border-radius:50%;background:#1c1c14;box-shadow:0 6px 16px rgba(28,28,20,.45),inset 0 0 0 1px rgba(212,175,55,.35);overflow:hidden}
+.vn-spin{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#1c1c14 0 2px,#2b2b20 2px 3px);animation:vnSpin 1.8s linear infinite;animation-play-state:paused;transition:none}
+.vn-btn.is-playing .vn-spin{animation-play-state:running}
+@keyframes vnSpin{to{transform:rotate(360deg)}}
+.vn-hole{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#f7ecdc;box-shadow:inset 0 0 0 3px #1c1c14,inset 0 0 0 4px rgba(212,175,55,.4)}
+.vn-hole::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#1c1c14}
+.vn-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,transparent 0 10%,rgba(255,255,255,.22) 14%,transparent 20% 60%,rgba(255,255,255,.16) 64%,transparent 70%)}
+.vn-arm{position:absolute;right:-10px;top:-14px;width:46px;height:auto;transform-origin:85% 12%;transform:rotate(-34deg);transition:transform .7s cubic-bezier(.4,0,.2,1);pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.vn-btn.is-playing .vn-arm{transform:rotate(-12deg);animation:vnSway 3.2s ease-in-out .7s infinite}
+@keyframes vnSway{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-10.5deg)}}
+/* frena con inercia: al pausar, la rotación se detiene suave por el play-state pausado (sin salto) */

@@ -1,0 +1,37 @@
+/* INSERTAR: al FINAL del último <style> del <head> de index.html, DESPUÉS de E-luz.css (brillo óptico: filo de luz en tarjetas + foil en cifras) */
+:root{--foil:linear-gradient(100deg,#8a6d1a 0%,#c9a234 28%,#f2dc8c 50%,#c9a234 72%,#8a6d1a 100%);--glow:212,175,55;--gold-deep2:#8a6d1a}
+@keyframes goldSweep{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.foil-text,.cd-num{background:var(--foil)!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#8a6d1a;
+  animation:goldSweep 7s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(var(--glow),.25));
+  padding:.22em .45em;margin:-.22em -.45em;line-height:1.25;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cd-num{margin:-.22em auto;font-style:italic;display:block}
+#cd-m{animation-delay:-1.7s}#cd-h{animation-delay:-3.4s}#cd-s{animation-delay:-5.1s}
+
+/* Tarjetas: filo 1.5px con luz arriba-izquierda, rebote dorado abajo-derecha, vidrio, halo y destellos */
+.loc-card,.familia-card,.padrino-card,.clabe-card{position:relative;border-color:transparent!important;
+  box-shadow:0 14px 34px -14px rgba(63,82,34,.28),0 0 34px -10px rgba(var(--glow),.32),inset 0 1px 0 rgba(255,255,255,.6)}
+.loc-card>*:not(.kx-halo):not(.kx-rim):not(.kx-line):not(.kx-sheen):not(.kx-flare),
+.familia-card>*:not(.kx-halo):not(.kx-rim):not(.kx-line):not(.kx-sheen):not(.kx-flare),
+.padrino-card>*:not(.kx-halo):not(.kx-rim):not(.kx-line):not(.kx-sheen):not(.kx-flare),
+.clabe-card>*:not(.kx-halo):not(.kx-rim):not(.kx-line):not(.kx-sheen):not(.kx-flare){position:relative;z-index:4}
+.familia-card::before{z-index:2}
+.kx-halo{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(150px 90px at 6% 0,rgba(242,220,140,.34),transparent 72%),radial-gradient(130px 80px at 94% 100%,rgba(243,190,140,.26),transparent 72%)}
+.kx-rim{position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;overflow:hidden;pointer-events:none;z-index:3;
+  background:linear-gradient(138deg,#f2dc8c 0%,#e2c262 8%,rgba(201,162,52,.7) 20%,rgba(138,109,26,.34) 42%,rgba(138,109,26,.26) 60%,rgba(201,162,52,.75) 84%,#f2dc8c 96%,#e2c262 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.kx-rim i{position:absolute;left:50%;top:50%;width:175%;aspect-ratio:1;margin:-87.5% 0 0 -87.5%;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 150deg,rgba(242,220,140,.35) 166deg,#d9b441 179deg,rgba(242,220,140,0) 183deg,transparent 330deg,rgba(242,220,140,.3) 348deg,#d9b441 359deg,transparent 360deg);
+  animation:kxSpin 10s linear infinite;animation-delay:var(--del,0s)}
+@keyframes kxSpin{to{transform:rotate(360deg)}}
+.kx-line{position:absolute;inset:6px;border-radius:2px;pointer-events:none;z-index:2;border:1px solid rgba(201,162,52,.22);
+  -webkit-mask:linear-gradient(138deg,#000,rgba(0,0,0,.3) 34%,rgba(0,0,0,.3) 66%,#000);mask:linear-gradient(138deg,#000,rgba(0,0,0,.3) 34%,rgba(0,0,0,.3) 66%,#000)}
+.kx-sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}
+.kx-sheen i{position:absolute;top:-30%;bottom:-30%;left:0;width:46%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.08) 30%,rgba(255,240,200,.38) 49%,rgba(255,255,255,.1) 56%,transparent);
+  transform:translateX(-140%) skewX(-16deg);animation:kxGlass 9s cubic-bezier(.5,0,.2,1) infinite;animation-delay:var(--del,0s)}
+@keyframes kxGlass{0%,62%{transform:translateX(-140%) skewX(-16deg)}88%,100%{transform:translateX(340%) skewX(-16deg)}}
+.kx-flare{position:absolute;left:var(--x,50%);top:var(--y,0);width:0;height:0;z-index:5;pointer-events:none}
+.kx-flare b{position:absolute;left:0;top:0;display:block;width:calc(190px*var(--s,1));height:calc(190px*var(--s,1));margin:calc(-95px*var(--s,1)) 0 0 calc(-95px*var(--s,1));
+  background:url(assets/flare.webp) center/contain no-repeat;opacity:.6;transform:scale(.74);animation:kxBloom var(--dur,8s) cubic-bezier(.45,0,.3,1) infinite;animation-delay:var(--del,0s)}
+@keyframes kxBloom{0%,34%{opacity:.6;transform:scale(.74)}48%{opacity:1;transform:scale(1.15)}56%{opacity:.88;transform:scale(1)}74%,100%{opacity:.6;transform:scale(.74)}}
+@media (prefers-reduced-motion:reduce){.foil-text,.cd-num,.kx-rim i,.kx-sheen i,.kx-flare b{animation:none!important}.foil-text,.cd-num{background-position:50% 0!important}.kx-flare b{opacity:.65;transform:none}}

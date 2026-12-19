@@ -1,0 +1,9 @@
+/* INSERTAR: al FINAL del último <style> del <head> */
+.kv{position:absolute;width:104px;height:104px;z-index:0;pointer-events:none;opacity:.95;animation:kvSway 7s ease-in-out infinite;transform-origin:50% 50%}
+.kv-l{left:-38px}.kv-r{right:-38px}.kv-t{top:14px}.kv-b{bottom:14px}
+.kv-flip{animation-delay:-3s}
+.kv-c{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 8px rgba(138,109,26,.28))}
+.kv-flip .kv-c{transform:scaleX(-1)}
+@keyframes kvSway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-5px)}}
+@media (min-width:700px){.kv{width:150px;height:150px}.kv-l{left:-30px}.kv-r{right:-30px}}
+@media (prefers-reduced-motion:reduce){.kv{animation:none}}

@@ -1,0 +1,42 @@
+<!-- INSERTAR: reemplaza `<section class="section-bg rsvp" id="rsvp" style="display:none" aria-hidden="true">…</section>` completo (queda oculta hasta que exista panel; el JS/CSS asumen ids rsvp-*) -->
+<section class="section-bg rv" id="rsvp" style="display:none" aria-hidden="true" aria-label="Confirmar asistencia">
+  <div class="rv-wrap">
+    <div class="rv-eyebrow">Confirma tu asistencia</div>
+    <h2 class="rv-title">RSVP</h2>
+    <p class="rv-caps">Confirma antes del<br>30 de junio de 2027</p>
+    <p class="rv-hi" id="rsvp-hi" style="display:none"></p>
+    <p class="rv-pases-note" id="rsvp-pases-note"></p>
+    <div class="rv-pases" id="rsvp-pases-display" style="display:none">
+      <span class="rv-pases-label">Pases</span>
+      <span class="rv-pases-num" id="rsvp-pases-num">1</span>
+    </div>
+    <p class="rv-legal">Esta invitación es personal e intransferible; los pases son exclusivamente para las personas aquí nombradas.</p>
+
+    <div class="rv-form" id="rsvp-bandeja">
+      <p class="rv-lbl">¿Nos acompañarás? *</p>
+      <div class="rv-toggle">
+        <button class="rv-toggle-btn" id="btnYes" type="button">Con gusto asistiré</button>
+        <button class="rv-toggle-btn" id="btnNo" type="button">Lamentablemente no podré asistir</button>
+      </div>
+      <div class="rv-fields" id="rsvp-fields" style="display:none"></div>
+      <div class="rv-ale-wrap" id="rv-ale-wrap" style="display:none">
+        <button class="rv-ale-btn" id="rv-ale-btn" type="button" aria-expanded="false" aria-controls="rv-ale">
+          <span>Alergias o restricciones alimentarias</span><i aria-hidden="true">+</i>
+        </button>
+        <div class="rv-ale" id="rv-ale" style="display:none">
+          <label for="rv-ale-txt">¿Cuál?</label>
+          <textarea id="rv-ale-txt" rows="3" maxlength="250" placeholder="Ej. alergia a los mariscos, vegetariano, sin gluten…"></textarea>
+        </div>
+      </div>
+      <button class="rv-btn" id="rsvp-confirm-btn" type="button"><span id="rsvp-btn-text">Enviar confirmación</span></button>
+    </div>
+
+    <div class="rv-gracias" id="rsvp-gracias" style="display:none">
+      <svg class="rv-gracias-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8.5 12.5 11 15 16 9.5"/></svg>
+      <p class="rv-gracias-title" id="rsvp-gracias-title"></p>
+      <p class="rv-gracias-sub" id="rsvp-gracias-sub"></p>
+      <button class="rv-editar-btn" id="rsvp-editar-btn" type="button">Modificar mi respuesta</button>
+    </div>
+    <p class="rv-feedback" id="rsvp-feedback" role="status" aria-live="polite"></p>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+/* INSERTAR: despues de A-tintas.css. Adornos de acuarela (peonias durazno y ramas de olivo) DIFUMINADOS, por detras del contenido (z -1, sobre la tinta -2). Solo 5 de 8 secciones. */
+.adorno{position:absolute;z-index:-1;pointer-events:none;height:auto;max-width:none;--fx:1;opacity:.22;will-change:transform,opacity;
+  animation:adornoFlota var(--dur,12s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes adornoFlota{
+  0%,100%{transform:translate3d(0,-8px,0) scaleX(var(--fx));opacity:.17}
+  50%{transform:translate3d(0,8px,0) scaleX(var(--fx));opacity:.27}}
+.adorno.f1{width:58%;top:-3%;right:-18%;--dur:12s;--dl:-2s}
+.adorno.f2{width:46%;right:-14%;top:10%;--dur:14s;--dl:-7s}
+.adorno.o1{width:52%;left:-16%;bottom:6%;--fx:-1;--dur:11s;--dl:-4s}
+.adorno.o2{width:50%;left:-12%;bottom:-2%;--dur:13s;--dl:-9s}
+.adorno.f3{width:56%;left:-18%;bottom:-3%;--fx:-1;--dur:10s;--dl:-5s}
+@media (min-width:900px){.adorno.f1,.adorno.f3,.adorno.o1,.adorno.o2,.adorno.f2{width:34%}}
+@media (prefers-reduced-motion:reduce){.adorno{animation:none}}

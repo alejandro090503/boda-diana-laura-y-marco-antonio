@@ -1,0 +1,1 @@
+{"redirects": [{"source": "/album", "destination": "https://panel-invitados.vercel.app/subir/boda-diana-laura-y-marco-antonio", "permanent": false}], "rewrites": [{"source": "/((?!album).*)", "destination": "/index.html"}]}
