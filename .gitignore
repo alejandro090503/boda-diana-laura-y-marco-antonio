@@ -2,3 +2,6 @@ _src/fotos/
 _src/*.html
 _src/*.jpg
 .vercel
+
+.vercel
+.env*
