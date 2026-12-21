@@ -1681,6 +1681,16 @@ html body .hero .hero-bg-wrap{inset:-60px 0 0 0!important}
 html body .hero .hero-bg,html body .hero .hero-vid{object-position:50% 50%!important}
 html body .bienv-logo{max-width:150px!important;max-height:150px!important}
 .sb-seal{background:none!important;box-shadow:none!important;width:27%!important;margin:-13.5% 0 0 -13.5%!important}.sb-seal img{border-radius:0!important;filter:drop-shadow(0 3px 4px rgba(28,28,20,.35))}
+
+/* 21-dic 16:07 · Nos casamos verde, bloque de Milka */
+html body .hero-invitation{color:#33471a!important;text-shadow:0 0 12px rgba(251,247,243,.95),0 0 26px rgba(251,247,243,.75),0 1px 2px rgba(251,247,243,.9)!important;font-weight:500}
+.milka{margin:0 auto 64px;max-width:380px}
+.milka-foto{width:min(300px,72vw);margin:0 auto 6px;border-radius:50%;background:radial-gradient(closest-side,rgba(251,247,243,.95),rgba(251,247,243,.72) 62%,rgba(251,247,243,0));padding:16px;animation:milkaFlota 6s ease-in-out infinite}
+.milka-foto img{display:block;width:100%;height:auto}
+@keyframes milkaFlota{0%,100%{transform:translateY(4px) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
+.milka-frase{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(22px,6vw,28px);line-height:1.45;color:#fff;margin:0;text-shadow:0 0 16px rgba(24,34,9,.7),0 1px 3px rgba(24,34,9,.6)}
+.milka-frase em{color:#f2dc8c;font-style:italic}
+@media (prefers-reduced-motion:reduce){.milka-foto{animation:none}}
 </style>
 </head>
 <body>
@@ -1756,8 +1766,7 @@ html body .bienv-logo{max-width:150px!important;max-height:150px!important}
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg-wrap">
-      <img class="hero-bg" src="hero-foto.webp?v=7" alt="Diana y Marco con su perrita frente al lago, en acuarela" loading="eager">
-      <video class="hero-vid" src="hero.mp4?v=2" muted loop playsinline webkit-playsinline preload="metadata" aria-hidden="true" style="opacity:0"></video>
+      <img class="hero-bg" src="hero-foto.webp?v=8" alt="Diana y Marco con su perrita frente al lago, en acuarela" loading="eager">
     </div>
     <div class="hero-bg-overlay"></div>
     <div class="hero-frame"></div>
@@ -2056,8 +2065,8 @@ html body .bienv-logo{max-width:150px!important;max-height:150px!important}
   </button>
   <p class="sb-hint" id="sb-hint">Toca para abrir</p>
   <div class="sb-msg" id="sb-msg">
-    <h3>Tu presencia es nuestro regalo</h3>
-    <p>Tu presencia es nuestro mayor regalo. Si deseas tener un detalle con nosotros, el día del evento habrá un buzón para recibir tu sobre.</p>
+    <h3>Gracias de corazón</h3>
+    <p>El día de la boda encontrarás un buzón para dejar tu sobre. Cada detalle lo guardaremos con mucho cariño.</p>
   </div>
 </div>
       <!-- PENDIENTE: mesa de regalos (Liverpool/Amazon) y CLABE si la pareja los comparte -->
@@ -2139,6 +2148,10 @@ html body .bienv-logo{max-width:150px!important;max-height:150px!important}
   <footer>
     <div class="ft-pozo" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i></div>
     <div class="container footer-inner">
+      <div class="milka" id="milka">
+      <div class="milka-foto"><img src="assets/milka.webp" alt="Milka, la chihuahua de Diana y Marco, con su collar" width="520" height="520" loading="lazy" onerror="this.parentNode.remove()"></div>
+      <p class="milka-frase">Ella nos esperó en cada regreso a casa.<br>Hoy, <em>Milka</em> también celebra con nosotros.</p>
+    </div>
       <svg class="footer-ornament" viewBox="0 0 260 60" fill="none" aria-hidden="true">
         <g stroke="var(--gold-soft)" stroke-width=".8" fill="none">
           <path d="M20 30 Q60 15 100 30 Q120 42 130 30 Q140 18 160 30 Q200 45 240 30"/>
