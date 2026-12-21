@@ -1670,6 +1670,11 @@ html body .bienv-logo{max-width:128px;max-height:128px;margin:0 auto 6px;filter:
 .gifts-head{margin-bottom:34px}.gifts-btns{margin-top:22px}
 html body .gifts-btn{display:inline-block;text-decoration:none}
 html body .hero-date,html body .hero-date span{color:#fff!important}
+
+/* 21-dic · nombre y botón en Invitación personal, logo en el sello del sobre de regalos */
+.sb-seal img{width:100%;height:100%;display:block;border-radius:50%}
+html body .pt-btn{display:inline-block;margin-top:26px;white-space:nowrap}
+.pt-nombre{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(26px,7vw,34px);line-height:1.25;color:var(--accent-deep);margin:4px 0 16px}
 </style>
 </head>
 <body>
@@ -1785,7 +1790,7 @@ html body .hero-date,html body .hero-date span{color:#fff!important}
   <section class="section-paper bienvenida">
     <div class="fondo f-bienvenida una" aria-hidden="true"></div>
     <div class="container">
-      <div class="bienv-mono"><img class="bienv-logo" src="assets/logo-dm.webp?v=1" alt="Logo de Diana y Marco" onerror="this.remove()"><span class="bienv-mono-txt" aria-hidden="true">D<span>&amp;</span>M</span></div>
+      <div class="bienv-mono"><img class="bienv-logo" src="assets/logo-dm.webp?v=3" alt="Logo de Diana y Marco" onerror="this.remove()"><span class="bienv-mono-txt" aria-hidden="true">D<span>&amp;</span>M</span></div>
       <div class="eyebrow">Bienvenidos</div>
       <h2>Nuestra <em>historia</em></h2>
       <p class="bienv-text bienv-frase">&ldquo;Desde niños, nuestros corazones comenzaron a escribir esta historia; hoy, con el mismo amor y nuevos sueños, elegimos compartir la vida&rdquo;</p>
@@ -2015,7 +2020,9 @@ html body .hero-date,html body .hero-date span{color:#fff!important}
       <img class="ramo-c" width="495" height="500" src="assets/ramo-rosas.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="eyebrow">Invitación personal</div>
       <h2>Especialmente<br><em>para ti</em></h2>
+      <p class="pt-nombre" id="pt-nombre">Nombre del invitado</p>
       <p class="kids-text">Esta invitación es personal e intransferible: los pases son exclusivamente para las personas a quienes fue nombrada.</p>
+      <a class="loc-btn pt-btn" href="#rsvp">Confirmar asistencia</a>
     </div>
   </section>
 
@@ -2030,7 +2037,7 @@ html body .hero-date,html body .hero-date span{color:#fff!important}
         <div class="eyebrow">Mesa de regalos</div>
         <h2 style="margin-bottom:16px;">Un detalle <em>de corazón</em></h2>
         <p class="gifts-sub">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, tendremos lluvia de sobres el día de la boda.</p>
-        <div class="gifts-btns"><a class="loc-btn gifts-btn" href="https://www.amazon.com.mx/wedding" target="_blank" rel="noopener">Mesa de regalos Amazon</a></div>
+        <div class="gifts-btns"><a class="loc-btn gifts-btn" href="https://www.amazon.com.mx/wedding/guest-view/3FC3KKPK1BK10" target="_blank" rel="noopener">Mesa de regalos Amazon</a></div>
       </div>
       <div class="sb-wrap">
   <button class="sb-env" id="sb-env" type="button" aria-expanded="false" aria-label="Abrir sobre">
@@ -2038,7 +2045,7 @@ html body .hero-date,html body .hero-date span{color:#fff!important}
     <span class="sb-card"></span>
     <span class="sb-front"></span>
     <span class="sb-flap"></span>
-    <span class="sb-seal">D &amp; M</span>
+    <span class="sb-seal"><img src="assets/logo-dm.webp?v=3" alt=""></span>
   </button>
   <p class="sb-hint" id="sb-hint">Toca para abrir</p>
   <div class="sb-msg" id="sb-msg">
@@ -2184,7 +2191,8 @@ const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function paseText(){ note.textContent = pases === 1 ? 'Hemos reservado un lugar para ti.' : 'Hemos reservado ' + pases + ' lugares en tu honor.'; }
   function setFeedback(t, c){ fb.textContent = t; fb.className = 'rv-feedback' + (c ? ' ' + c : ''); }
-  if (para){ hi.textContent = para; hi.style.display = ''; }
+  hi.textContent = para || 'Nombre del invitado'; hi.style.display = '';
+  if (para) $('pt-nombre').textContent = para;
   num.textContent = pases; disp.style.display = ''; paseText();
 
   function buildFields(){
@@ -2274,6 +2282,7 @@ const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   btn.addEventListener('click', function(){
     if (frozen || enviando) return;
     if (!estado){ setFeedback('Elige si asistirás o no.', 'err'); return; }
+    if (!para){ setFeedback('Para confirmar, abre la invitación desde tu enlace personal.', 'err'); return; }
     var nombres = [];
     if (estado === 'confirmado'){
       fields.querySelectorAll('input').forEach(function(i){ var v = i.value.trim(); if (v) nombres.push(v); });
