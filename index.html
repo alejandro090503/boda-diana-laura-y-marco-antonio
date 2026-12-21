@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://boda-diana-laura-y-marco-antonio.vercel.app/">
 <meta property="og:title" content="Diana Laura & Marco Antonio · 7 de Agosto 2027">
 <meta property="og:description" content="Nuestra Boda · Sábado, 7 de Agosto de 2027 · Tulancingo, Hidalgo">
-<meta property="og:image" content="https://boda-diana-laura-y-marco-antonio.vercel.app/og-image.jpg?v=2">
+<meta property="og:image" content="https://boda-diana-laura-y-marco-antonio.vercel.app/og-image.jpg?v=3">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://boda-diana-laura-y-marco-antonio.vercel.app/">
 <meta name="twitter:title" content="Diana Laura & Marco Antonio · 7 de Agosto 2027">
-<meta name="twitter:image" content="https://boda-diana-laura-y-marco-antonio.vercel.app/og-image.jpg?v=2">
+<meta name="twitter:image" content="https://boda-diana-laura-y-marco-antonio.vercel.app/og-image.jpg?v=3">
 
-<link rel="preload" as="image" href="hero-foto.webp" fetchpriority="high">
+<link rel="preload" as="image" href="hero-foto.webp?v=4" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&family=Italiana&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1577,6 +1577,81 @@ html body .hero-place{color:#fff!important;font-weight:600;text-shadow:0 0 10px 
 html body .hero-date{margin-top:30px!important}html body .hero-place{margin-top:16px!important}
 html body .soft-photo img{--m:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,rgba(0,0,0,.8) 72%,rgba(0,0,0,.4) 84%,rgba(0,0,0,.12) 93%,transparent 100%);-webkit-mask-image:var(--m)!important;mask-image:var(--m)!important}
 html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX(-50%)}
+
+/* ===== 21-DIC · todo en acuarela (Gemini + Flow) ===== */
+/* fondos de sección: papel igual al de la página, se repiten completos a lo alto */
+html body .fondo{position:absolute;left:0;right:0;top:-110px;bottom:-110px;z-index:-2;pointer-events:none;background-position:50% 0;background-size:100% auto;background-repeat:no-repeat round;
+  --m:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.12) 50px,rgba(0,0,0,.5) 120px,rgba(0,0,0,.88) 190px,#000 240px,#000 calc(100% - 240px),rgba(0,0,0,.88) calc(100% - 190px),rgba(0,0,0,.5) calc(100% - 120px),rgba(0,0,0,.12) calc(100% - 50px),transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
+.fondo.una{background-size:cover;background-position:50% 50%;background-repeat:no-repeat}
+.fondo.esp{transform:scaleX(-1)}
+@media (min-width:760px){html body .fondo{background-size:cover;background-position:50% 50%;background-repeat:no-repeat}}
+.f-bienvenida{background-image:url(fondos/bienvenida.webp)}.f-dia{background-image:url(fondos/dia.webp)}.f-padres{background-image:url(fondos/padres.webp)}.f-padrinos{background-image:url(fondos/padrinos.webp)}.f-lugares{background-image:url(fondos/lugares.webp)}.f-contador{background-image:url(fondos/contador.webp)}.f-itinerario{background-image:url(fondos/itinerario.webp)}.f-velos{background-image:url(fondos/velos.webp)}.f-jardin{background-image:url(fondos/jardin.webp)}
+.bienvenida>.f-bienvenida{top:-10px}
+/* flores y ramas */
+html body .rama{position:absolute;z-index:-1!important;pointer-events:none;height:auto;max-width:none;transform-origin:50% 100%;animation:ramaMece 9s ease-in-out infinite alternate}
+@keyframes ramaMece{from{transform:rotate(-1.6deg) scaleX(var(--fx,1))}to{transform:rotate(1.8deg) scaleX(var(--fx,1))}}
+.ramo-c{display:block;width:150px;height:auto;margin:0 auto 14px}
+/* portada */
+html body .hero{min-height:calc(100vh + 90px)!important;min-height:calc(100svh + 90px)!important;padding-bottom:158px!important}
+html body .hero .hero-bg-wrap{inset:-110px 0 0 0!important;--m:linear-gradient(to bottom,#000 0,#000 80%,rgba(0,0,0,.93) 84%,rgba(0,0,0,.74) 88%,rgba(0,0,0,.45) 92%,rgba(0,0,0,.18) 96%,transparent 100%);-webkit-mask-image:var(--m)!important;mask-image:var(--m)!important}
+html body .hero .hero-bg{transform:none;filter:none;object-position:47% 50%}
+html body .hero .hero-bg-overlay{background:none!important}
+html body .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 50%;pointer-events:none}
+html body .hero-content{padding:0 14px!important}
+html body .hero-ornament-top{display:none!important}
+html body .hero-name{font-size:clamp(50px,min(15.6vw,8.4svh),118px)!important;line-height:.98!important;margin-top:0;text-shadow:0 0 10px rgba(255,255,255,.5),0 0 28px rgba(255,250,236,.35),0 2px 14px rgba(28,34,14,.6)!important}
+html body .hero-date{margin-top:14px!important}html body .hero-place{margin-top:10px!important}
+@media (min-width:760px){html body .hero .hero-bg-overlay{background:linear-gradient(to bottom,transparent 40%,rgba(74,92,42,.72) 66%,rgba(74,92,42,.72) 84%,transparent 100%)!important}}
+/* nuestro gran día: la acuarela se vuelve foto */
+html body .soft-photo video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;cursor:pointer;--m:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,rgba(0,0,0,.8) 72%,rgba(0,0,0,.4) 84%,rgba(0,0,0,.12) 93%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
+/* lugares */
+html body .locs .loc-card .soft-img{max-width:min(400px,92vw)}
+/* padrinos */
+.pn-ic{height:128px;max-width:210px;margin-bottom:14px}
+.pn-nube{opacity:.8}
+/* itinerario */
+html body .sit-med{width:88px;height:88px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.7) 60%,rgba(255,255,255,0));box-shadow:none}
+html body .sit-ic{width:74px;height:74px}
+/* vestimenta */
+html body #dresscode .dc-fig img{height:clamp(290px,80vw,360px)}
+/* vinil */
+html body .vn-disc{background:none;box-shadow:0 6px 16px rgba(28,28,20,.38)}
+html body .vn-spin{background:url(assets/vinil.webp) center/100% 100% no-repeat}
+.vn-hole{display:none}.vn-shine{opacity:.45}
+html body .vn-arm{width:24px;right:-7px;top:-15px;transform-origin:50% 14%;transform:rotate(-4deg)}
+html body .vn-btn.is-playing .vn-arm{transform:rotate(24deg);animation:none}
+/* footer */
+.ft-pozo{background:linear-gradient(to bottom,#7f8f55 0,#3f5222 30%,#26340f 100%)}
+.ft-pozo .z1{background-image:url(assets/pozo-a.webp);--h:118.2vw;--h:max(118.2vw,699px);--t:46s;opacity:1}
+.ft-pozo .z2{background-image:url(assets/pozo-b.webp);--h:max(200vw,1100px);--t:30s;opacity:.55;width:max(168%,760px);margin-left:calc(max(168%,760px)/-2)}
+.ft-pozo .z3{display:none}
+/* sobre */
+#env-video{background:#fbf7f3}
+@media (prefers-reduced-motion:reduce){.rama{animation:none!important}}
+
+/* 21-dic · legibilidad sobre la acuarela */
+#env-flash{background:#fbf7f3!important}
+html body #env-hint{top:68%!important;bottom:auto!important;padding:13px 20px!important;border-radius:40px;background:radial-gradient(closest-side,rgba(251,247,243,.96),rgba(251,247,243,.8) 65%,rgba(251,247,243,0))}
+html body #env-hint .eh-txt{color:#3f5222!important;font-size:13px!important;letter-spacing:.24em!important;text-shadow:none!important;white-space:nowrap}
+html body .hero{min-height:calc(100vh + 10px)!important;min-height:calc(100svh + 10px)!important;padding-bottom:164px!important}
+html body .hero .hero-bg-wrap{inset:-190px 0 0 0!important}
+html body .hero-invitation{font-size:30px!important;margin:0 0 2px!important;opacity:1;color:#fff!important;text-shadow:0 0 10px rgba(40,52,20,.8),0 1px 3px rgba(40,52,20,.6)!important}
+@media (max-width:759px){
+  html body .f-padres{background-size:100% auto;background-repeat:no-repeat;background-position:50% 0}
+  html body .f-jardin{background-size:128% auto}
+  html body .f-itinerario{background-size:126% auto}
+  .gifts .gifts-sub,.gifts .container>p{max-width:272px!important;margin-left:auto!important;margin-right:auto!important}
+}
+.f-lugares{opacity:.6}
+.locs .locs-sub{color:var(--accent-deep)!important;font-weight:600}
+.locs .loc-time{color:#6d5410!important}
+html body .hero{padding-bottom:132px!important}
+@media (max-width:759px){html body .f-padres{background-size:116% auto}}
+.familia .eyebrow{letter-spacing:.14em!important;padding-left:.14em;white-space:nowrap}.familia .eyebrow::before,.familia .eyebrow::after{display:none!important}
+.familia h2{font-size:clamp(34px,10vw,56px)!important}
+html body .bienv-dog{--m:linear-gradient(to bottom,#000 82%,transparent 99%);-webkit-mask-image:var(--m);mask-image:var(--m);filter:none!important}
+.ft-pozo::after{background:radial-gradient(95% 30% at 50% 74%,rgba(24,34,9,.82),rgba(24,34,9,.55) 55%,rgba(24,34,9,0)),linear-gradient(transparent 82%,rgba(24,34,9,.9))!important}
+@media (max-width:759px) and (max-height:740px){html body .hero{padding-bottom:84px!important}html body .hero-name{font-size:clamp(44px,13.6vw,60px)!important}}
 </style>
 </head>
 <body>
@@ -1601,8 +1676,8 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
 <!-- ENVELOPE OPENING -->
 <div id="envelope-screen" role="button" aria-label="Toca para abrir la invitación" tabindex="0">
-  <img id="env-image" src="sobre.webp?v=2" alt="">
-  <!-- SOBRE: video de apertura pendiente (prompt Flow). Sin video, abre con destello. -->
+  <img id="env-image" src="sobre.webp?v=3" alt="">
+  <video id="env-video" src="sobre.mp4" muted playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>
   <div id="env-hint">
     <span class="eh-row"><span class="eh-line"></span><span class="eh-txt">Toca para abrir</span><span class="eh-line"></span></span>
   </div>
@@ -1613,7 +1688,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 <button class="vn-btn" id="music-btn" type="button" aria-label="Reproducir música">
   <span class="vn-halo"></span>
   <span class="vn-disc"><span class="vn-spin"><span class="vn-hole"></span></span><span class="vn-shine"></span></span>
-  <img class="vn-arm" src="assets/aguja.webp" alt="" aria-hidden="true" draggable="false">
+  <img class="vn-arm" src="assets/brazo.webp" alt="" aria-hidden="true" draggable="false">
 </button>
 
 <!-- PARTICLES (desactivadas) -->
@@ -1649,12 +1724,12 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg-wrap">
-      <img class="hero-bg" src="hero-foto.webp" alt="Ilustración en acuarela de la hacienda" fetchpriority="high" loading="eager">
+      <img class="hero-bg" src="hero-foto.webp?v=4" alt="Hacienda Tres Alejandras en acuarela" fetchpriority="high" loading="eager">
+      <video class="hero-vid" src="hero.mp4" muted loop playsinline webkit-playsinline preload="metadata" aria-hidden="true" style="opacity:0"></video>
     </div>
     <div class="hero-bg-overlay"></div>
     <div class="hero-frame"></div>
     <div class="hero-frame-corners"></div>
-    <canvas class="lp-caida" data-sprites="assets/caida-1.webp,assets/caida-2.webp" aria-hidden="true"></canvas>
 <canvas class="hero-polvo" aria-hidden="true"></canvas>
 <div class="lp-niebla" aria-hidden="true"></div>
 <div class="lp-flare" data-x="82%" data-y="16%" data-s="1" aria-hidden="true"></div>
@@ -1688,9 +1763,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- BIENVENIDA · CHIHUAHUA -->
   <section class="section-paper bienvenida">
-    <div class="ink-bg ink-1" aria-hidden="true"><img src="ink/ink-hero.webp" alt="" decoding="async" onerror="this.remove()"></div>
-    <img class="adorno f1" src="assets/adorno-flor-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">
-    <div class="kv kv-l kv-t" aria-hidden="true"><canvas class="kv-c" width="240" height="240"></canvas></div>
+    <div class="fondo f-bienvenida una" aria-hidden="true"></div>
     <div class="container">
       <div class="bienv-mono"><img class="bienv-logo" src="assets/logo-dm.webp" alt="Logo de Diana y Marco" onerror="this.remove()"><span class="bienv-mono-txt" aria-hidden="true">D<span>&amp;</span>M</span></div>
       <img class="bienv-dog" src="chihuahua.webp" alt="Nuestra chihuahua">
@@ -1704,11 +1777,14 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- FECHA + FOTO EN ÓVALO -->
   <section class="section-paper date-statement" style="text-align:center">
+    <div class="fondo f-dia una" aria-hidden="true"></div>
+    <img class="rama" src="assets/ramo-peonias.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:46%;max-width:220px;left:-9%;bottom:-20px">
+    <img class="rama" src="assets/rama-olivo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:44%;max-width:230px;right:-8%;top:10px">
     <div class="container">
       <div class="eyebrow">Reserva la fecha</div>
       <h2>Nuestro <em>gran</em> día</h2>
       <div class="date-full">Sábado · 7 de Agosto de 2027</div>
-      <div class="soft-photo"><img src="foto1.webp" alt="Diana y Marco"></div>
+      <div class="soft-photo"><video id="foto-dia" src="foto.mp4" poster="foto-acuarela.webp" muted playsinline webkit-playsinline preload="auto" aria-label="Diana y Marco: su acuarela se convierte en la foto real"></video></div>
     </div>
   </section>
 
@@ -1716,9 +1792,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- FAMILIA -->
   <section class="section-surface familia">
-    <div class="ink-bg ink-2 esp" aria-hidden="true"><img src="ink/ink-corner.webp" alt="" decoding="async" onerror="this.remove()"></div>
-    <img class="adorno o1" src="assets/adorno-olivo-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">
-    <div class="kv kv-r kv-b kv-flip" aria-hidden="true"><canvas class="kv-c" width="240" height="240"></canvas></div>
+    <div class="fondo f-padres" aria-hidden="true"></div>
     <span class="mono-wm" aria-hidden="true">D &amp; M</span>
     <div class="container">
       <div class="eyebrow">Con todo nuestro amor</div>
@@ -1738,15 +1812,15 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- PADRINOS -->
   <section class="section-surface padrinos" style="position:relative;isolation:isolate">
-    <canvas class="lp-seda" aria-hidden="true"></canvas>
+    <div class="fondo f-padrinos" aria-hidden="true"></div>
     <div class="container" style="text-align:center">
       <div class="eyebrow">Nos acompañan</div>
       <h2>Nuestros <em>padrinos</em></h2>
       <div class="pn-stage" id="pn-stage">
-        <article class="pn"><span class="pn-nube" aria-hidden="true"></span><img class="pn-ic" src="assets/ic-p-velacion.webp" alt=""><div class="pn-tipo">Velación</div><div class="pn-n">Mirna Roset Avalos Vega<br>&amp; Ernesto Torres Rodríguez</div></article>
-        <article class="pn"><span class="pn-nube" aria-hidden="true"></span><img class="pn-ic" src="assets/ic-p-anillos.webp" alt=""><div class="pn-tipo">Anillos</div><div class="pn-n">Blanca Nathaly Sánchez García<br>&amp; Eric Román Vargas Tlacomulco</div></article>
-        <article class="pn"><span class="pn-nube" aria-hidden="true"></span><img class="pn-ic" src="assets/ic-p-arras.webp" alt=""><div class="pn-tipo">Arras</div><div class="pn-n">Sandra Torres Rodríguez</div></article>
-        <article class="pn"><span class="pn-nube" aria-hidden="true"></span><img class="pn-ic" src="assets/ic-p-lazo.webp" alt=""><div class="pn-tipo">Lazo</div><div class="pn-n">Rosa Zambrano<br>&amp; Víctor Vargas Ramos</div></article>
+        <article class="pn"><span class="pn-nube" aria-hidden="true"></span><img class="pn-ic" src="assets/pa-velacion.webp" alt=""><div class="pn-tipo">Velación</div><div class="pn-n">Mirna Roset Avalos Vega<br>&amp; Ernesto Torres Rodríguez</div></article>
+        <article class="pn"><span class="pn-nube" aria-hidden="true"></span><img class="pn-ic" src="assets/pa-anillos.webp" alt=""><div class="pn-tipo">Anillos</div><div class="pn-n">Blanca Nathaly Sánchez García<br>&amp; Eric Román Vargas Tlacomulco</div></article>
+        <article class="pn"><span class="pn-nube" aria-hidden="true"></span><img class="pn-ic" src="assets/pa-arras.webp" alt=""><div class="pn-tipo">Arras</div><div class="pn-n">Sandra Torres Rodríguez</div></article>
+        <article class="pn"><span class="pn-nube" aria-hidden="true"></span><img class="pn-ic" src="assets/pa-lazo.webp" alt=""><div class="pn-tipo">Lazo</div><div class="pn-n">Rosa Zambrano<br>&amp; Víctor Vargas Ramos</div></article>
       </div>
       <div class="pn-dots" id="pn-dots"></div>
     </div>
@@ -1755,7 +1829,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- UBICACIONES -->
   <section class="section-surface locs" data-lp-union="velo">
-    <div class="ink-bg ink-3" aria-hidden="true"><img src="ink/ink-top.webp" alt="" decoding="async" onerror="this.remove()"></div>
+    <div class="fondo f-lugares" aria-hidden="true"></div>
     <div class="container">
       <div style="text-align:center">
         <div class="eyebrow">Acompáñanos</div>
@@ -1765,7 +1839,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
       <div class="locs-grid">
 
         <article class="loc-card" data-tilt>
-          <div class="soft-img"><img src="iglesia.webp" alt="Capilla de la Merced en acuarela" loading="lazy"></div>
+          <div class="soft-img"><img src="iglesia.webp?v=2" width="895" height="1120" alt="Capilla de la Merced en acuarela" loading="lazy"></div>
           <div class="loc-type">Ceremonia Religiosa</div>
           <div class="loc-name">Capilla de la Merced</div>
           <div class="loc-time">12:00 p.m.</div>
@@ -1774,7 +1848,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
         </article>
 
         <article class="loc-card" data-tilt>
-          <div class="soft-img"><img src="salon.webp" alt="Hacienda Tres Alejandras en acuarela" loading="lazy"></div>
+          <div class="soft-img"><img src="salon.webp?v=2" width="900" height="780" alt="Hacienda Tres Alejandras en acuarela" loading="lazy"></div>
           <div class="loc-type">Recepción</div>
           <div class="loc-name">Hacienda Tres Alejandras</div>
           <div class="loc-schedule">
@@ -1794,8 +1868,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- COUNTDOWN -->
   <section class="section-bg countdown" style="position:relative;isolation:isolate">
-    <canvas class="lp-seda" aria-hidden="true"></canvas>
-    <div class="kv kv-l kv-b" aria-hidden="true"><canvas class="kv-c" width="240" height="240"></canvas></div>
+    <div class="fondo f-contador una" aria-hidden="true"></div>
     <div class="container">
       <div class="eyebrow">Cuenta regresiva</div>
       <h2>Falta <em>muy</em> poco</h2>
@@ -1807,8 +1880,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- ITINERARIO -->
   <section id="siti" class="sit-sec" data-lp-union="velo">
-    <div class="ink-bg ink-4 esp" aria-hidden="true"><img src="ink/ink-footer.webp" alt="" decoding="async" onerror="this.remove()"></div>
-    <img class="adorno f2" src="assets/adorno-flor-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">
+    <div class="fondo f-itinerario" aria-hidden="true"></div>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap">
   <div class="container">
     <div class="eyebrow">Programa</div>
@@ -1818,30 +1890,30 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
       <div class="sit-row sit-l rv" tabindex="0" role="button" aria-label="Misa, 12:00 pm">
         <div class="sit-text"><div class="sit-h" aria-label="12:00 pm"><span class="sit-n">12:00</span><span class="sit-m">pm</span></div><div class="sit-ev">Misa</div></div>
         <span class="sit-dot" aria-hidden="true"></span>
-        <div class="sit-med"><img class="sit-ic" src="ic-church.webp" alt="" aria-hidden="true"></div>
+        <div class="sit-med"><img class="sit-ic" src="assets/it-misa.webp" alt="" aria-hidden="true"></div>
       </div>
       <div class="sit-row sit-r rv" tabindex="0" role="button" aria-label="Ceremonia civil, 2:00 pm">
-        <div class="sit-med"><img class="sit-ic" src="ic-rings.webp" alt="" aria-hidden="true"></div>
+        <div class="sit-med"><img class="sit-ic" src="assets/it-civil.webp" alt="" aria-hidden="true"></div>
         <span class="sit-dot" aria-hidden="true"></span>
         <div class="sit-text"><div class="sit-h" aria-label="2:00 pm"><span class="sit-n">2:00</span><span class="sit-m">pm</span></div><div class="sit-ev">Ceremonia civil</div></div>
       </div>
       <div class="sit-row sit-l rv" tabindex="0" role="button" aria-label="Coctel, 2:30 pm">
         <div class="sit-text"><div class="sit-h" aria-label="2:30 pm"><span class="sit-n">2:30</span><span class="sit-m">pm</span></div><div class="sit-ev">Coctel</div></div>
         <span class="sit-dot" aria-hidden="true"></span>
-        <div class="sit-med"><img class="sit-ic" src="ic-cocktail.webp" alt="" aria-hidden="true"></div>
+        <div class="sit-med"><img class="sit-ic" src="assets/it-coctel.webp" alt="" aria-hidden="true"></div>
       </div>
       <div class="sit-row sit-r rv" tabindex="0" role="button" aria-label="Recepción, 3:30 pm">
-        <div class="sit-med"><svg viewBox="0 0 48 48" class="sit-svg" aria-hidden="true"><path d="M10 42V22a14 14 0 0 1 28 0v20M16 42V23a8 8 0 0 1 16 0v19M6 42h36"/><path d="M24 6v4M20 8l1.6 3M28 8l-1.6 3"/></svg></div>
+        <div class="sit-med"><img class="sit-ic" src="assets/it-recepcion.webp" alt="" aria-hidden="true"></div>
         <span class="sit-dot" aria-hidden="true"></span>
         <div class="sit-text"><div class="sit-h" aria-label="3:30 pm"><span class="sit-n">3:30</span><span class="sit-m">pm</span></div><div class="sit-ev">Recepción</div></div>
       </div>
       <div class="sit-row sit-l rv" tabindex="0" role="button" aria-label="Comida, 4:00 pm">
         <div class="sit-text"><div class="sit-h" aria-label="4:00 pm"><span class="sit-n">4:00</span><span class="sit-m">pm</span></div><div class="sit-ev">Comida</div></div>
         <span class="sit-dot" aria-hidden="true"></span>
-        <div class="sit-med"><img class="sit-ic" src="ic-plate.webp" alt="" aria-hidden="true"></div>
+        <div class="sit-med"><img class="sit-ic" src="assets/it-comida.webp" alt="" aria-hidden="true"></div>
       </div>
       <div class="sit-row sit-r rv" tabindex="0" role="button" aria-label="Fiesta, 6:00 pm">
-        <div class="sit-med"><svg viewBox="0 0 48 48" class="sit-svg" aria-hidden="true"><path d="M13 8h12l-1 10a5 5 0 0 1-10 0zM19 23v14M13 39h12"/><path d="M26 11l8-2 3 9a5 5 0 0 1-9 3zM32 24l3 13M29 39h10"/><path d="M33 3v3M38 5l-2 2M28 5l2 2"/></svg></div>
+        <div class="sit-med"><img class="sit-ic" src="assets/it-fiesta.webp" alt="" aria-hidden="true"></div>
         <span class="sit-dot" aria-hidden="true"></span>
         <div class="sit-text"><div class="sit-h" aria-label="6:00 pm"><span class="sit-n">6:00</span><span class="sit-m">pm</span></div><div class="sit-ev">Fiesta</div></div>
       </div>
@@ -1852,22 +1924,21 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
   <div class="seam" style="--from:var(--bg);--to:var(--surface)" aria-hidden="true"></div>
 
   <section class="section-bg dc" id="dresscode" aria-label="Código de vestimenta">
-    <div class="ink-bg ink-5 esp" aria-hidden="true"><img src="ink/ink-hero.webp" alt="" decoding="async" onerror="this.remove()"></div>
-    <div class="kv kv-r kv-t kv-flip" aria-hidden="true"><canvas class="kv-c" width="240" height="240"></canvas></div>
+    <div class="fondo f-velos" aria-hidden="true"></div>
   <div class="dc-wrap">
     <div class="dc-eyebrow">Código de vestimenta</div>
     <h2 class="dc-title">Formal</h2>
 
     <div class="dc-figs">
       <figure class="dc-fig dc-fig--a">
-        <img src="caballero.png" alt="Caballero en traje formal" width="300" height="610" loading="lazy" decoding="async">
+        <img src="caballero.webp" alt="Caballero en traje formal" width="301" height="998" loading="lazy" decoding="async">
         <figcaption>
           <span class="dc-role">Caballeros</span>
           <span class="dc-desc">Traje completo y calzado formal.</span>
         </figcaption>
       </figure>
       <figure class="dc-fig dc-fig--b">
-        <img src="dama.png" alt="Dama en vestido formal" width="248" height="604" loading="lazy" decoding="async">
+        <img src="dama.webp" alt="Dama en vestido de gala" width="330" height="975" loading="lazy" decoding="async">
         <figcaption>
           <span class="dc-role">Damas</span>
           <span class="dc-desc">Vestido largo o elegante de gala.</span>
@@ -1891,6 +1962,9 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- GALLERY -->
   <section class="gx" id="galeria" aria-label="Galería de fotos">
+    <div class="fondo f-velos esp" aria-hidden="true"></div>
+    <img class="rama" src="assets/rama-olivo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:42%;max-width:240px;right:-7%;top:0">
+    <img class="rama" src="assets/rama-eucalipto.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:42%;max-width:240px;left:-7%;bottom:0">
   <div class="gx-head">
     <div class="eyebrow rv">Galería</div>
     <h2>Nuestra <em>historia</em></h2>
@@ -1917,10 +1991,11 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- SOLO ADULTOS · NO NIÑOS -->
   <section class="section-paper kids-policy pase-personal" style="position:relative;isolation:isolate">
-    <canvas class="lp-seda" aria-hidden="true"></canvas>
+    <div class="fondo f-dia una" aria-hidden="true"></div>
     <div class="container">
+      <img class="ramo-c" width="495" height="500" src="assets/ramo-rosas.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="eyebrow">Invitación personal</div>
-      <h2>Especialmente <em>para ti</em></h2>
+      <h2>Especialmente<br><em>para ti</em></h2>
       <p class="kids-text">Esta invitación es personal e intransferible: los pases son exclusivamente para las personas a quienes fue nombrada.</p>
     </div>
   </section>
@@ -1929,9 +2004,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- MESA DE REGALOS / LLUVIA DE SOBRES -->
   <section class="section-surface gifts" style="padding:min(12vh,110px) 0 min(14vh,130px);text-align:center;" aria-label="Mesa de regalos" data-lp-union="velo">
-    <div class="ink-bg ink-6" aria-hidden="true"><img src="ink/ink-oval.webp" alt="" decoding="async" onerror="this.remove()"></div>
-    <img class="adorno o2" src="assets/adorno-olivo-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">
-    <div class="kv kv-l kv-t" aria-hidden="true"><canvas class="kv-c" width="240" height="240"></canvas></div>
+    <div class="fondo f-jardin" aria-hidden="true"></div>
     <div class="sb-rain" id="sb-rain" aria-hidden="true"></div>
     <div class="container">
       <div class="sb-wrap">
@@ -1961,7 +2034,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- ÁLBUM COMPARTIDO + QR -->
   <section class="section-bg album" data-lp-union="velo">
-    <div class="ink-bg ink-7 esp" aria-hidden="true"><img src="ink/ink-top.webp" alt="" decoding="async" onerror="this.remove()"></div>
+    <div class="fondo f-bienvenida una esp" aria-hidden="true"></div>
     <div class="container">
       <div class="eyebrow">Comparte el momento</div>
       <h2>Nuestro <em>álbum</em></h2>
@@ -1980,8 +2053,7 @@ html body .soft-photo{width:min(480px,92vw);margin-left:50%;transform:translateX
 
   <!-- RSVP -->
   <section class="section-bg rv" id="rsvp" style="display:none" aria-hidden="true" aria-label="Confirmar asistencia">
-    <div class="ink-bg ink-8" aria-hidden="true"><img src="ink/ink-corner.webp" alt="" decoding="async" onerror="this.remove()"></div>
-    <img class="adorno f3" src="assets/adorno-flor-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">
+    <div class="fondo f-jardin" aria-hidden="true"></div>
   <div class="rj-card">
     <svg class="rj-c rj-tl" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M2 50 L2 2 L50 2" stroke="var(--gold)" stroke-width=".9" opacity=".6"/><circle cx="2" cy="2" r="2.5" fill="var(--gold)" opacity=".5"/></svg><svg class="rj-c rj-tr" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M2 50 L2 2 L50 2" stroke="var(--gold)" stroke-width=".9" opacity=".6"/><circle cx="2" cy="2" r="2.5" fill="var(--gold)" opacity=".5"/></svg><svg class="rj-c rj-bl" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M2 50 L2 2 L50 2" stroke="var(--gold)" stroke-width=".9" opacity=".6"/><circle cx="2" cy="2" r="2.5" fill="var(--gold)" opacity=".5"/></svg><svg class="rj-c rj-br" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M2 50 L2 2 L50 2" stroke="var(--gold)" stroke-width=".9" opacity=".6"/><circle cx="2" cy="2" r="2.5" fill="var(--gold)" opacity=".5"/></svg>
   <div class="rv-wrap">
@@ -2256,10 +2328,10 @@ function launchInvitation(){
   (function(){
     var hv = document.querySelector('.hero-vid');
     if(!hv) return;
-    try{ hv.currentTime = 0; }catch(e){}
-    var p = hv.play();
-    if(p && p.catch) p.catch(function(){ gsap.to(hv,{opacity:0,duration:.6}); });
-    hv.addEventListener('ended', function(){ gsap.to(hv,{opacity:0,duration:1.2,ease:'power2.inOut'}); }, {once:true});
+    hv.addEventListener('playing', function(){ gsap.to(hv,{opacity:1,duration:.8}); }, {once:true});
+    var p = hv.play(); if(p && p.catch) p.catch(function(){});
+    // fuera de pantalla no gasta batería
+    new IntersectionObserver(function(e){ if(e[e.length-1].isIntersecting){ var q=hv.play(); if(q&&q.catch) q.catch(function(){}); } else hv.pause(); },{threshold:.02}).observe(hv);
   })();
   if(window.ScrollTrigger) ScrollTrigger.refresh();
 }
@@ -2274,7 +2346,7 @@ function launchInvitation(){
   const wrap      = document.querySelector('.wrap');
   if(!envScreen || !envImage) return;
 
-  const VIDEO_CUT = 7.2; // segundos máximos del video (dura 8s)
+  const VIDEO_CUT = 4.9; // la luz ya cubre todo (el video dura 5.4s)
   let opened = false, flashed = false;
 
   // Mostrar imagen del sobre al cargar
@@ -2375,7 +2447,7 @@ function launchInvitation(){
   function triggerFlash(){
     if(flashed) return;
     flashed = true;
-    gsap.to(envFlash,{opacity:1,duration:1.4,ease:'power2.inOut',onComplete:()=>{
+    gsap.to(envFlash,{opacity:1,duration:.7,ease:'power2.inOut',onComplete:()=>{
       envScreen.style.display='none';
       wrap.style.visibility='visible';
       launchInvitation();
@@ -2391,19 +2463,18 @@ function launchInvitation(){
     startMusic();
 
     // Ocultar hint
-    gsap.to(envHint,{opacity:0,duration:.25});
+    envHint.style.transition='opacity .25s';envHint.style.setProperty('opacity','0','important');setTimeout(function(){envHint.style.setProperty('display','none','important')},300);
 
     if(envVideo){
       // Cruzar: imagen → video
       envVideo.currentTime = 0;
       envVideo.play().catch(()=>{ triggerFlash(); });
-      gsap.to(envImage,{opacity:0,duration:.4});
       gsap.to(envVideo,{opacity:1,duration:.4});
+      setTimeout(triggerFlash,9000); // red lenta: nunca se queda atorado
 
       // Escuchar timeupdate para cortar en segundo 3
       envVideo.addEventListener('timeupdate', function onTick(){
         if(envVideo.currentTime >= VIDEO_CUT){
-          envVideo.pause();
           envVideo.removeEventListener('timeupdate', onTick);
           triggerFlash();
         }
@@ -2426,7 +2497,7 @@ function launchInvitation(){
 })();
 
 // ------ HERO PARALLAX ------
-gsap.to('.hero-bg',{yPercent:5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero-bg,.hero-vid',{yPercent:4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.hero-content',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
 // ------ VERSO ------
@@ -3147,16 +3218,12 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',borde:'#fbf7f3',fundido:220
   /* Cuenta regresiva: corona de 60 pétalos */
   (function(){
     var cv=document.getElementById('wc-c');if(!cv)return;var c=cv.getContext('2d'),vis=false,W=0,D=1,sp=[],luz=new Image();luz.src='assets/flare-mini.webp';
-    var META=new Date('2027-08-07T12:00:00-06:00').getTime(),COL=[[104,130,55],[232,164,118],[193,188,122],[240,190,150],[63,82,34],[214,176,80],[222,140,104]];
+    var META=new Date('2027-08-07T12:00:00-06:00').getTime();
     function rnd(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
-    /* pétalo de acuarela: lavados translúcidos encimados, con borde de pigmento */
-    COL.forEach(function(k,n){var s=document.createElement('canvas');s.width=80;s.height=150;var g=s.getContext('2d');
-      function forma(j,q){g.beginPath();g.moveTo(40,146);g.bezierCurveTo(40-34*q+rnd(n*9+j)*8,104,40-30*q-rnd(n+j*3)*8,42,40+rnd(j+n)*8-4,8+(1-q)*30);g.bezierCurveTo(40+31*q+rnd(n*2+j*5)*8,40,40+34*q-rnd(j*7+n)*8,104,40,146);g.closePath()}
-      for(var j=0;j<5;j++){forma(j,1-j*.13);var l=g.createLinearGradient(0,146,0,8);l.addColorStop(0,'rgba('+k+',.30)');l.addColorStop(.55,'rgba('+k+',.13)');l.addColorStop(1,'rgba('+k+',.24)');g.fillStyle=l;g.fill()}
-      forma(0,1);g.strokeStyle='rgba('+k+',.4)';g.lineWidth=1.3;g.stroke();
-      g.beginPath();g.moveTo(40,144);g.quadraticCurveTo(43,80,40,34);g.strokeStyle='rgba(255,255,255,.38)';g.lineWidth=1.6;g.stroke();sp.push(s)});
+    /* pétalos y hojas pintados en acuarela */
+    var hoja=new Image();hoja.onload=function(){for(var n=0;n<8;n++){var q=document.createElement('canvas');q.width=80;q.height=150;q.getContext('2d').drawImage(hoja,n*80,0,80,150,0,0,80,150);sp.push(q)}if(W)pinta()};hoja.src='assets/petalos.webp';
     function talla(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;cv.width=cv.height=W*D}
-    function petalo(s,i,t,an,lar,r0,al,es,fuera){if(al<=.004)return;c.save();c.rotate(i/60*Math.PI*2+Math.sin(t*.7+i)*.02+(rnd(i+40)-.5)*.16);c.translate(0,-r0-fuera);c.scale(es,es);c.globalAlpha=al;c.drawImage(s,-an/2,-lar,an,lar);c.restore()}
+    function petalo(s,i,t,an,lar,r0,al,es,fuera){if(al<=.004||!s)return;c.save();c.rotate(i/60*Math.PI*2+Math.sin(t*.7+i)*.02+(rnd(i+40)-.5)*.16);c.translate(0,-r0-fuera);c.scale(es,es);c.globalAlpha=al;c.drawImage(s,-an/2,-lar,an,lar);c.restore()}
     function chispa(an,ra,z,t){if(!luz.complete||!luz.naturalWidth)return;c.save();c.globalAlpha=.75+.25*Math.sin(t*3);c.drawImage(luz,Math.cos(an)*ra-z/2,Math.sin(an)*ra-z/2,z,z);c.restore()}
     function pinta(){
       var falta=Math.max(0,META-Date.now()),seg=60-(falta%60000)/1000,min=1-(falta%3600000)/3600000,R=W/2,t=performance.now()/1000;
@@ -3181,6 +3248,13 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',borde:'#fbf7f3',fundido:220
   /* Confirmación: oculta hasta tener panel; ?ver=confirmacion la enseña para revisarla */
   if(/[?&]ver=confirmacion/.test(location.search)){var r=document.getElementById('rsvp');if(r){r.style.display='';r.removeAttribute('aria-hidden');addEventListener('load',function(){window.ScrollTrigger&&ScrollTrigger.refresh()})}}
 })();
+</script>
+<script>
+/* la acuarela se vuelve foto al llegar; tocar la repite */
+(function(){var v=document.getElementById('foto-dia');if(!v)return;var hecho=false;
+  function ir(){try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){v.poster='foto-real.webp';v.load()})}
+  new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting&&!hecho){hecho=true;setTimeout(ir,900)}},{threshold:.6}).observe(v);
+  v.addEventListener('click',ir)})();
 </script>
 </body>
 </html>
