@@ -1696,6 +1696,21 @@ html body .hero-invitation{color:#33471a!important;text-shadow:0 0 12px rgba(251
 .milka-foto{width:min(240px,62vw);padding:0;border-radius:46% 46% 44% 44%/40% 40% 48% 48%;overflow:hidden;background:#fbf7f3;box-shadow:0 0 0 8px rgba(251,247,243,.35),0 0 46px 14px rgba(251,247,243,.38)}
 .milka-foto video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;--m:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
 html body .hero .hero-bg-wrap{inset:-20px 0 0 0!important}
+
+/* 21-dic 22:45 · Milka sin fondo blanco, directo sobre el jardín */
+html body .milka-foto{position:relative;width:min(230px,58vw);aspect-ratio:9/16;padding:0;border-radius:0;overflow:visible;background:none;box-shadow:none;animation:none}
+.milka-foto img,.milka-foto canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 14px rgba(251,247,243,.32)) drop-shadow(0 10px 14px rgba(15,22,6,.45))}
+.milka-foto canvas{opacity:0;transition:opacity .4s}.milka-foto.vivo canvas{opacity:1}.milka-foto.vivo img{opacity:0}
+.milka-foto video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0;-webkit-mask-image:none;mask-image:none}
+.milka{margin-bottom:40px}.milka-frase{margin-top:-6px}
+
+/* 21-dic 22:45 · portada más cerca (se ve a Milka moverse) y texto centrado en el verde */
+html body .hero .hero-bg-wrap{transform:scale(1.26);transform-origin:46% 12%}
+html body .hero{padding-bottom:96px!important}
+html body .hero-invitation{margin-bottom:0!important;font-size:27px!important}
+html body .hero-name{font-size:clamp(44px,13.4vw,62px)!important}
+html body .hero-date{margin-top:10px!important}html body .hero-place{margin-top:8px!important}
+@media (max-height:760px){html body .hero .hero-bg-wrap{transform:scale(1.14);transform-origin:46% 4%}html body .hero{padding-bottom:78px!important}html body .hero-name{font-size:clamp(38px,11.6vw,50px)!important}html body .hero-invitation{font-size:23px!important}html body .hero-date{font-size:19px!important;margin-top:4px!important}html body .hero-place{margin-top:4px!important;font-size:11px!important}}
 </style>
 </head>
 <body>
@@ -2155,7 +2170,7 @@ html body .hero .hero-bg-wrap{inset:-20px 0 0 0!important}
     <div class="ft-pozo" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i></div>
     <div class="container footer-inner">
       <div class="milka" id="milka">
-      <div class="milka-foto"><video id="milka-vid" src="milka.mp4" poster="assets/milka.webp" muted loop playsinline webkit-playsinline preload="none" aria-label="Milka, la chihuahua de Diana y Marco, con su collar"></video></div>
+      <div class="milka-foto" role="img" aria-label="Milka, la chihuahua de Diana y Marco, con su collar"><img src="assets/milka.webp?v=2" alt="" width="432" height="768"><canvas width="432" height="768" aria-hidden="true"></canvas><video id="milka-vid" src="milka-a.mp4" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div>
       <p class="milka-frase">Ella nos esperó en cada regreso a casa.<br>Hoy, <em>Milka</em> también celebra con nosotros.</p>
     </div>
       <svg class="footer-ornament" viewBox="0 0 260 60" fill="none" aria-hidden="true">
@@ -3340,9 +3355,21 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',borde:'#fbf7f3',fundido:220
 })();
 </script>
 <script>
-/* Milka se mueve sólo mientras se ve */
-(function(){var v=document.getElementById('milka-vid');if(!v||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.15}).observe(v)})();
+/* Milka sin fondo: el video trae el color arriba y la transparencia abajo; WebGL los junta */
+(function(){var caja=document.querySelector('.milka-foto'),v=document.getElementById('milka-vid');if(!caja||!v)return;
+  var cv=caja.querySelector('canvas'),img=caja.querySelector('img'),gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return;
+  function sh(t,c){var o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;gl_FragColor=vec4(c*a,a);}'));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x[0],x[1])});
+  var vis=false,raf=0,listo=false;
+  function pinta(){raf=0;if(!vis)return;if(v.readyState>=2){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+      try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!listo){listo=true;caja.classList.add('vivo')}}catch(e){}}
+    raf=requestAnimationFrame(pinta)}
+  new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;if(vis){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});if(!raf)raf=requestAnimationFrame(pinta)}else v.pause()},{threshold:.1}).observe(caja);
+})();
 </script>
 </body>
 </html>
