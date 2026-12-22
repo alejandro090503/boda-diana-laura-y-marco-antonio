@@ -1714,6 +1714,18 @@ html body .hero-date{margin-top:10px!important}html body .hero-place{margin-top:
 
 /* 21-dic · Milka con la cola completa (lienzo 3:4) */
 html body .milka-foto{width:min(300px,78vw);aspect-ratio:3/4}
+
+/* 22-dic · textos de la clienta */
+html body .dc-nota-final{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.5;color:var(--dc-olivo-d);max-width:330px;margin:34px auto 0;padding-top:26px;position:relative}
+.dc-nota-final::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.7),transparent)}
+html body .sb-msg{max-height:none;opacity:1;margin-top:10px;overflow:visible}
+html body .sb-msg h3{font-size:clamp(26px,7vw,32px)}
+html body .sb-msg .sb-gracias{margin-top:22px;padding-top:20px;position:relative;font-size:18px;color:#3f5222}
+.sb-gracias::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.7),transparent)}
+html body .milka-frase{margin:0 0 18px;font-size:clamp(22px,6.2vw,28px)}
+html body .milka{margin-bottom:44px}
+html body .milka{padding-top:min(22svh,150px)}
+html body .milka-frase{text-shadow:0 0 12px rgba(18,28,6,.95),0 0 26px rgba(18,28,6,.8),0 1px 3px rgba(18,28,6,.9)}
 </style>
 </head>
 <body>
@@ -1998,27 +2010,19 @@ html body .milka-foto{width:min(300px,78vw);aspect-ratio:3/4}
         <img src="caballero.webp" alt="Caballero en traje formal" width="301" height="998" loading="lazy" decoding="async">
         <figcaption>
           <span class="dc-role">Caballeros</span>
-          <span class="dc-desc">Traje completo y calzado formal.</span>
+          <span class="dc-desc">Traje o combinación de prendas de vestir.</span>
         </figcaption>
       </figure>
       <figure class="dc-fig dc-fig--b">
         <img src="dama.webp" alt="Dama en vestido de gala" width="330" height="975" loading="lazy" decoding="async">
         <figcaption>
           <span class="dc-role">Damas</span>
-          <span class="dc-desc">Vestido largo o elegante de gala.</span>
+          <span class="dc-desc">Vestido de fiesta o conjunto formal.</span>
         </figcaption>
       </figure>
     </div>
 
-    <h3 class="dc-sub">Colores a evitar</h3>
-    <ul class="dc-dots" aria-label="Colores a evitar">
-      <li style="--d:0s"><span class="dc-dot dc-dot--light" style="background:#FFFFFF" aria-hidden="true"></span><span class="dc-name">Blanco</span></li>
-      <li style="--d:1.1s"><span class="dc-dot dc-dot--light" style="background:#faf5ef" aria-hidden="true"></span><span class="dc-name">Marfil</span></li>
-    </ul>
-    <p class="dc-note">El blanco y sus tonos están reservados para la novia.</p>
-
-    <h3 class="dc-sub dc-sub--2">Colores sugeridos</h3>
-    <p class="dc-note dc-note--free">A tu elección</p>
+    <p class="dc-note dc-nota-final">La elegancia está en los detalles, el estilo lo eliges tú.</p>
   </div>
 </section>
 
@@ -2075,8 +2079,8 @@ html body .milka-foto{width:min(300px,78vw);aspect-ratio:3/4}
     <div class="container">
       <div class="gifts-head">
         <div class="eyebrow">Mesa de regalos</div>
-        <h2 style="margin-bottom:16px;">Un detalle <em>de corazón</em></h2>
-        <p class="gifts-sub">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, tendremos lluvia de sobres el día de la boda.</p>
+        <h2 style="margin-bottom:16px;">El mejor regalo es <em>compartir contigo</em></h2>
+        <p class="gifts-sub">Tu compañía en este día tan especial es lo más importante para nosotros. Si deseas obsequiarnos algo, ponemos a tu disposición las siguientes opciones.</p>
         <div class="gifts-btns"><a class="loc-btn gifts-btn" href="https://www.amazon.com.mx/wedding/guest-view/3FC3KKPK1BK10" target="_blank" rel="noopener">Mesa de regalos Amazon</a></div>
       </div>
       <div class="sb-wrap">
@@ -2089,8 +2093,9 @@ html body .milka-foto{width:min(300px,78vw);aspect-ratio:3/4}
   </button>
   <p class="sb-hint" id="sb-hint">Toca para abrir</p>
   <div class="sb-msg" id="sb-msg">
-    <h3>Gracias de corazón</h3>
-    <p>El día de la boda encontrarás un buzón para dejar tu sobre. Cada detalle lo guardaremos con mucho cariño.</p>
+    <h3>Lluvia de sobres</h3>
+    <p>El día de nuestra boda encontrarás un buzón donde podrás depositar tu obsequio.</p>
+    <p class="sb-gracias">Gracias por ser parte de este nuevo capítulo de nuestras vidas.</p>
   </div>
 </div>
       <!-- PENDIENTE: mesa de regalos (Liverpool/Amazon) y CLABE si la pareja los comparte -->
@@ -2173,8 +2178,9 @@ html body .milka-foto{width:min(300px,78vw);aspect-ratio:3/4}
     <div class="ft-pozo" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i></div>
     <div class="container footer-inner">
       <div class="milka" id="milka">
+      <p class="milka-frase">Toda gran historia de amor deja huellas…<br>la nuestra también tiene <em>patitas</em>.</p>
       <div class="milka-foto" role="img" aria-label="Milka, la chihuahua de Diana y Marco, con su collar"><img src="assets/milka.webp?v=3" alt="" width="540" height="720"><canvas width="540" height="720" aria-hidden="true"></canvas><video id="milka-vid" src="milka-a.mp4?v=2" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div>
-      <p class="milka-frase">Ella nos esperó en cada regreso a casa.<br>Hoy, <em>Milka</em> también celebra con nosotros.</p>
+      
     </div>
       <svg class="footer-ornament" viewBox="0 0 260 60" fill="none" aria-hidden="true">
         <g stroke="var(--gold-soft)" stroke-width=".8" fill="none">
