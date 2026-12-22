@@ -1,0 +1,67 @@
+<script>
+/* 22-dic · fondos vivos: montañas infinitas (canvas) y viento en las ramas (WebGL). Sólo trabaja lo que está en pantalla */
+(function(){
+  var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,D=Math.min(1.5,devicePixelRatio||1),L=[],raf=0,ult=0;
+  function carga(src,f,v){v=v||0;var i=new Image();i.onload=function(){f(i)};i.onerror=function(){if(v<4)setTimeout(function(){carga(src,f,v+1)},1200*(v+1))};i.src=src+(v?'?r='+v:'')}
+  function alta(o,el){L.push(o);o.v=false;new IntersectionObserver(function(e){o.v=e[e.length-1].isIntersecting;if(o.v){o.pinta(performance.now()/1000);arranca()}},{rootMargin:'60px'}).observe(el)}
+  function arranca(){if(!raf&&!quieto)raf=requestAnimationFrame(loop)}
+  function loop(n){raf=0;var hay=false,t=n/1000,toca=n-ult>30;if(toca)ult=n;L.forEach(function(o){if(o.v){hay=true;if(toca)o.pinta(t)}});if(hay&&!document.hidden)raf=requestAnimationFrame(loop)}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)arranca()});
+
+  /* Ceremonia y recepción: tres planos de montañas que avanzan sin fin, el cercano más rápido */
+  (function(){
+    var f=document.querySelector('.f-lugares');if(!f)return;
+    var src=['fondos/cielo.webp','fondos/monte-1.webp','fondos/monte-2.webp','fondos/monte-3.webp'],im=[],n=0,vel=[0,5,10,17],lienzos=[];
+    src.forEach(function(s,k){carga(s,function(i){im[k]=i;if(++n===4)monta()})});
+    function monta(){
+      lienzos.forEach(function(o){o.c.remove();o.fuera=true});L=L.filter(function(o){return !o.fuera});lienzos=[];
+      var W=f.clientWidth,H=f.clientHeight,alto=W<760?W*1.45:Math.max(820,W*.6),N=Math.max(1,Math.round(H/alto)),h=H/N;
+      for(var i=0;i<N;i++)(function(i){
+        var c=document.createElement('canvas'),x=c.getContext('2d'),e=h/1344,tw=im[1].naturalWidth*e,th=im[1].naturalHeight*e;c.width=W*D;c.height=h*D+1;
+        c.style.cssText='position:absolute;left:0;width:100%;top:'+(i*h)+'px;height:'+(h+1)+'px';f.appendChild(c);
+        var o={c:c,pinta:function(t){x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,h+1);x.drawImage(im[0],0,0,W,h+1);
+          for(var k=1;k<4;k++){var d=(t*vel[k]*(W<760?1:1.8)+i*tw*.37+k*tw*.21)%tw;for(var px=-d;px<W;px+=tw)x.drawImage(im[k],px,500*e,tw+.6,th)}}};
+        lienzos.push(o);alta(o,c)})(i);
+      f.classList.add('vivo')}
+    var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0&&n===4){w0=innerWidth;monta()}});
+    /* la altura cambia cuando terminan de cargar las imágenes de los lugares */
+    if(window.ResizeObserver){var h0=0,tm;new ResizeObserver(function(){var h=f.clientHeight;if(n===4&&Math.abs(h-h0)>40){h0=h;clearTimeout(tm);tm=setTimeout(monta,200)}}).observe(f)}
+  })();
+
+  /* Viento: la acuarela se dobla de verdad. raiz 0 = desde el tronco (abajo); 1 = desde las orillas */
+  function viento(sel,src,escala,raiz){
+    document.querySelectorAll(sel).forEach(function(f,ix){
+      if(innerWidth>=760)return;
+      carga(src,function(img){
+        var c=document.createElement('canvas'),gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl)return;
+        function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+        var pr=gl.createProgram(),hp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision>0?'highp':'mediump';
+        gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+        gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision '+hp+' float;varying vec2 v;uniform sampler2D s;uniform float t,e,ha,hi,r;'+ /* e=escala, ha=alto lienzo/ancho, hi=alto imagen/ancho */
+          'void main(){vec2 q=vec2((v.x-.5)/e+.5,v.y*ha/e);'+
+          'float g=.55+.45*sin(t*.43+q.y*1.3);'+                                               /* ráfaga que recorre la rama */
+          'float lado=min(q.x,1.-q.x);float w=mix(pow(clamp(1.-q.y/hi,0.,1.),1.3)*smoothstep(hi*.86,hi*.62,q.y),smoothstep(.0,.26,lado),r);'+
+          'float s1=sin(t*1.05-q.y*4.6),s2=sin(t*1.75+q.y*11.+q.x*6.),s3=sin(t*2.6+q.x*31.-q.y*27.);'+
+          'vec2 d=vec2(s1*.0105+s2*.0045+s3*.0016,s2*.0034+s1*.0030+s3*.0016)*w*g;d.x*=mix(1.,1.15,r);'+
+          'vec2 u=vec2(q.x,q.y/hi)+vec2(d.x,d.y/hi);float a=u.y>1.?0.:1.;'+
+          'float y=v.y*ha;a*=smoothstep(.0,.62,y)*smoothstep(.0,.62,ha-y);vec3 k=texture2D(s,clamp(u,0.,1.)).rgb;gl_FragColor=vec4(k*a,a);}'));
+        gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+        gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x[0],x[1])});
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+        var U={};['t','e','ha','hi','r'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+        gl.uniform1f(U.e,escala);gl.uniform1f(U.hi,img.naturalHeight/img.naturalWidth);gl.uniform1f(U.r,raiz);
+        c.style.cssText='position:absolute;inset:0;width:100%;height:100%';f.appendChild(c);
+        c.addEventListener('webglcontextlost',function(){f.classList.remove('vivo');c.style.display='none'});
+        function talla(){var W=f.clientWidth,H=f.clientHeight;if(!W||!H)return;c.width=Math.round(W*D);c.height=Math.round(H*D);gl.viewport(0,0,c.width,c.height);gl.uniform1f(U.ha,H/W)}
+        talla();if(window.ResizeObserver)new ResizeObserver(function(){if(Math.abs(c.height-f.clientHeight*D)>3||Math.abs(c.width-f.clientWidth*D)>3){talla();o.pinta(performance.now()/1000)}}).observe(f);
+        var o={pinta:function(t){gl.uniform1f(U.t,quieto?0:(t+ix*7)%2000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+        o.pinta(0);f.classList.add('vivo');alta(o,f);
+      });
+    });
+  }
+  viento('.f-padres','fondos/padres.webp',1.24,0);
+  viento('.f-itinerario','fondos/itinerario-largo.webp',1.4,1);
+  viento('.f-jardin','fondos/jardin-largo.webp',1.28,1);
+})();
+</script>
