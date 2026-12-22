@@ -1691,6 +1691,11 @@ html body .hero-invitation{color:#33471a!important;text-shadow:0 0 12px rgba(251
 .milka-frase{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(22px,6vw,28px);line-height:1.45;color:#fff;margin:0;text-shadow:0 0 16px rgba(24,34,9,.7),0 1px 3px rgba(24,34,9,.6)}
 .milka-frase em{color:#f2dc8c;font-style:italic}
 @media (prefers-reduced-motion:reduce){.milka-foto{animation:none}}
+
+/* 21-dic 19:05 · Milka animada */
+.milka-foto{width:min(240px,62vw);padding:0;border-radius:46% 46% 44% 44%/40% 40% 48% 48%;overflow:hidden;background:#fbf7f3;box-shadow:0 0 0 8px rgba(251,247,243,.35),0 0 46px 14px rgba(251,247,243,.38)}
+.milka-foto video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;--m:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m)}
+html body .hero .hero-bg-wrap{inset:-20px 0 0 0!important}
 </style>
 </head>
 <body>
@@ -1766,7 +1771,8 @@ html body .hero-invitation{color:#33471a!important;text-shadow:0 0 12px rgba(251
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg-wrap">
-      <img class="hero-bg" src="hero-foto.webp?v=8" alt="Diana y Marco con su perrita frente al lago, en acuarela" loading="eager">
+      <img class="hero-bg" src="hero-foto.webp?v=10" alt="Diana y Marco con su perrita frente al lago, en acuarela" loading="eager">
+      <video class="hero-vid" src="hero.mp4?v=4" muted loop playsinline webkit-playsinline preload="metadata" aria-hidden="true" style="opacity:0"></video>
     </div>
     <div class="hero-bg-overlay"></div>
     <div class="hero-frame"></div>
@@ -2149,7 +2155,7 @@ html body .hero-invitation{color:#33471a!important;text-shadow:0 0 12px rgba(251
     <div class="ft-pozo" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i></div>
     <div class="container footer-inner">
       <div class="milka" id="milka">
-      <div class="milka-foto"><img src="assets/milka.webp" alt="Milka, la chihuahua de Diana y Marco, con su collar" width="520" height="520" loading="lazy" onerror="this.parentNode.remove()"></div>
+      <div class="milka-foto"><video id="milka-vid" src="milka.mp4" poster="assets/milka.webp" muted loop playsinline webkit-playsinline preload="none" aria-label="Milka, la chihuahua de Diana y Marco, con su collar"></video></div>
       <p class="milka-frase">Ella nos esperó en cada regreso a casa.<br>Hoy, <em>Milka</em> también celebra con nosotros.</p>
     </div>
       <svg class="footer-ornament" viewBox="0 0 260 60" fill="none" aria-hidden="true">
@@ -3332,6 +3338,11 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',borde:'#fbf7f3',fundido:220
   document.querySelectorAll('img.rama,img.ramo-c').forEach(function(im){var n=(im.getAttribute('src').match(/([\w-]+)\.webp/)||[])[1];if(!RAIZ[n])return;
     im.loading='eager';if(im.complete&&im.naturalWidth)monta(im,n);else im.addEventListener('load',function(){monta(im,n)},{once:true})});
 })();
+</script>
+<script>
+/* Milka se mueve sólo mientras se ve */
+(function(){var v=document.getElementById('milka-vid');if(!v||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.15}).observe(v)})();
 </script>
 </body>
 </html>
