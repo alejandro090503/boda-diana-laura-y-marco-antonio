@@ -1718,7 +1718,7 @@ html body .milka-foto{width:min(300px,78vw);aspect-ratio:3/4}
 /* 22-dic · textos de la clienta */
 html body .dc-nota-final{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.5;color:var(--dc-olivo-d);max-width:330px;margin:34px auto 0;padding-top:26px;position:relative}
 .dc-nota-final::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.7),transparent)}
-html body .sb-msg{max-height:none;opacity:1;margin-top:10px;overflow:visible}
+html body .sb-msg.is-open{max-height:560px}
 html body .sb-msg h3{font-size:clamp(26px,7vw,32px)}
 html body .sb-msg .sb-gracias{margin-top:22px;padding-top:20px;position:relative;font-size:18px;color:#3f5222}
 .sb-gracias::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.7),transparent)}
@@ -1754,6 +1754,8 @@ html body .f-padres.vivo,html body .f-itinerario.vivo,html body .f-jardin.vivo{-
 .f-lugares{opacity:.72}
 @media (prefers-reduced-motion:reduce){.remolino,.dm-luz,.dm-chispa{animation:none!important}}
 @media (max-width:759px){html body .f-itinerario{background-size:140% auto}html body .f-padres{background-size:124% auto}}
+/* 22-dic · padres: el título baja por debajo del arco de ramas; el texto del sobre aparece al abrirlo */
+html body .section-surface.familia>.container{padding-top:clamp(112px,31vw,150px)}
 </style>
 </head>
 <body>
